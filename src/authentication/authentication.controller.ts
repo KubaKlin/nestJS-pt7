@@ -1,9 +1,18 @@
-import {Body, Controller, Get, HttpCode, Post, Req, Res, UseGuards} from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Post,
+  Req,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
 import { AuthenticationService } from './authentication.service';
 import { SignUpDto } from './dto/sign-up.dto';
 import { LogInDto } from './dto/log-in.dto';
 import express from 'express';
-import {JwtAuthenticationGuard} from './jwt-authentication.guard';
+import { JwtAuthenticationGuard } from './jwt-authentication.guard';
 import type { RequestWithUser } from './request-with-user';
 
 @Controller('authentication')
@@ -39,9 +48,7 @@ export class AuthenticationController {
 
   @UseGuards(JwtAuthenticationGuard)
   @Get()
-  authenticate(
-    @Req() request: RequestWithUser
-  ) {
+  authenticate(@Req() request: RequestWithUser) {
     return request.user;
   }
 }
